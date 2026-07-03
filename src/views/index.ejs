@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <%- include('head') %>
+  <body>
+  <%- include('navbar') %>
+  <main class="container mt-4">
+    <h5> token = <%= csrfToken %></h5>
+
+   <div class="container">
+    <div class="row">
+      <div class="col-lg-2"></div>
+
+      <div class="col-lg-8 mt-3 p-5">
+        <h1 class="text-center">Agenda</h1>
+        <p class="text-center lead">
+          Your contacts and appointments organized in one place.
+        </p>
+
+        <div class="rol">
+          <div class="col">
+            <div class="alert alert-danger">
+              Error.
+            </div>
+          </div>
+        </div>
+
+        <div class="responsive-table">
+          <table class="table">
+            <tr>
+              <td>Luisa San.</td>
+              <td>Otavian</td>
+              <td>73-99999-4412</td>
+              <td>luisa@gmail.com</td>
+            </tr>
+
+             <tr>
+              <td>Luisa San.</td>
+              <td>Otavian</td>
+              <td>73-99999-4412</td>
+              <td>luisa@gmail.com</td>
+            </tr>
+
+             <tr>
+              <td>Luisa San.</td>
+              <td>Otavian</td>
+              <td>73-99999-4412</td>
+              <td>luisa@gmail.com</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-lg-2"></div>
+    </div>
+   </div>
+
+  </main>
+  <%- include('footer') %>
+</body>
+</html>
