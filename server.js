@@ -39,9 +39,9 @@ app.use(session({
     httpOnly: true
   }
 }));
+app.use(csrf());
 app.use(flash());
 app.use(helmet());
-app.use(csrf());
 
 // 4. Parsers e Arquivos Estáticos (Devem vir ANTES dos seus middlewares e rotas)
 app.use(express.json()); 
@@ -54,8 +54,8 @@ app.set("views", path.resolve(__dirname, "src", "views"));
 
 // Meus propios middlewares
 app.use(middlewareGlobal);
-app.use(checkCsrfError);
 app.use(csrfMiddleware);
+app.use(checkCsrfError);
 
 app.use(routes);
 
