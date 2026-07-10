@@ -1,16 +1,14 @@
 exports.middlewareGlobal = (req, res, next) => {
-  console.log("Passei no middleware Global.")
-  if(req.body) {
-    req.body.cliente = req.body.cliente.replace("Alencar", "Não use alencar!!");
-    console.log(`O nome do cliente é ${req.body.cliente}`);
-  }
+  res.locals.errors = req.flash('errors');
+  res.locals.success = req.flash('success');
   next();
 };
 
 exports.checkCsrfError = (err, req, res, next) => {
-  if(err) {
-    return res.render('404');
+  if (err) {
+    return res.status(403).send('Erro de CSRF: token inválido ou ausente.');
   }
+  next();
 };
 
 exports.csrfMiddleware = (req, res, next) => {

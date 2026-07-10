@@ -39,13 +39,13 @@ app.use(session({
     httpOnly: true
   }
 }));
-app.use(csrf());
-app.use(flash());
-app.use(helmet());
 
 // 4. Parsers e Arquivos Estáticos (Devem vir ANTES dos seus middlewares e rotas)
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true })); 
+app.use(csrf());
+app.use(flash());
+app.use(helmet());
 app.use(express.static(path.resolve(__dirname, "public")));
 
 // 5. Configuração da View Engine
