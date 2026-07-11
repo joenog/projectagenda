@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <%- include('head') %>
+  <body>
+  <%- include('navbar') %>
+  <main class="container mt-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-2"></div>
+        
+        <div class="col-lg-8 my-4">
+          <h1 class="text-center">Welcome <%= user.email %> </h1>
+          <%- include('includes/messages') %>
+          <p class="text-center lead">
+            Your contacts and appointments organized in one place.
+          </p>
+        </div>
+    </div>
+</div>
+
+  
+   </div>
+  </main>
+  <%- include('footer') %>
+</body>
+</html>

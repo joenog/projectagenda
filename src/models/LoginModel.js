@@ -15,6 +15,24 @@ class Login {
     this.errors = [];
     this.user = null;
   }
+
+  async login() {
+    this.validate();
+    if (this.errors.length > 0) return;
+     this.user = await LoginModel.findOne({ email: this.body.email });
+
+    if (!this.user) {
+      this.errors.push('User does not exist');
+      return;
+    };
+
+    if (!bcryptjs.compareSync(this.body.password, this.user.password)) {
+      this.errors.push('Invalid password');
+      return;
+    }
+
+  }
+
   // Method to register a new user
   async register() {
     this.validate();
@@ -27,24 +45,22 @@ class Login {
     const salt = bcryptjs.genSaltSync();
     this.body.password = bcryptjs.hashSync(this.body.password, salt);
 
-    try {
-      this.user = await LoginModel.create(this.body);
-    } catch (err) {
-      console.log(err);
-    }
-
+    this.user = await LoginModel.create(this.body);
   }
-  // Method to log in an existing user
+
     async userExists() {
-      const user = await LoginModel.findOne({ email: this.body.email });
-      if (user) this.errors.push('User already exists');
+      this.user = await LoginModel.findOne({ email: this.body.email });
+      if (this.user) this.errors.push('User already exists');
     }
 
   validate() { // Method to validate the input data
     this.cleanUp();
 
-    if (!validator.isEmail(this.body.email)) this.errors.push('Invalid email');
-    if (this.body.password.length < 4 || this.body.password.length > 50) {
+    if (!this.body.email) this.errors.push('Email is required');
+    if (!this.body.password) this.errors.push('Password is required');
+    
+    if (this.body.email && !validator.isEmail(this.body.email)) this.errors.push('Invalid email');
+    if (this.body.password && (this.body.password.length < 4 || this.body.password.length > 50)) {
       this.errors.push('Password must be between 4 and 50 characters');
     }
   }

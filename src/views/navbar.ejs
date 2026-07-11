@@ -5,10 +5,21 @@
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav mr-auto">
+      <ul class="navbar-nav ms-auto">
         <li class="nav-item ">
-          <a class="nav-link" href="#">Link</a>
         </li>
+        <% if (user) { %>
+          <li class="nav-item ">
+            <a class="nav-link" href="/contact/index">New Contact</a>
+          </li>
+          <li class="nav-item ">
+            <a class="nav-link" href="/login/logout">Logout</a>
+          </li>
+        <% } else { %>
+          <li class="nav-item ">
+          <a class="nav-link" href="/login">Login</a>
+        </li>
+        <% } %>
       </ul>
     </div>
   </div>
